@@ -25,3 +25,17 @@ jobs:
         name: playwright-report
         path: playwright-report/
         retention-days: 30
+
+  # Mock Continuous Delivery: only runs if the test job passes.
+  # In a real company this step would deploy to staging/production
+  # (e.g. AWS, Azure, Vercel). Here we simulate it for free.
+  deploy:
+    needs: test
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+    - name: Mock deploy to staging
+      run: |
+        echo "Tests passed - deploying commit $GITHUB_SHA to staging..."
+        echo "Deploy complete (mock). In production this would publish the app."
