@@ -1,15 +1,15 @@
 import { test, expect } from '@playwright/test';
+import { LoginPage } from '../pages/LoginPage';
+import { ProductsPage } from '../pages/ProductsPage';
 
-test('logs successfully', async ({ page }) => {
-  await page.goto('https://www.saucedemo.com');
-  await page.getByPlaceholder('Username').fill('standard_user');
-  await page.getByPlaceholder('Password').fill('secret_sauce');
-  await page.getByRole('button', { name: 'Login' }).click();
+test('adds item to cart', async ({ page }) => {
+  const loginPage = new LoginPage(page);
+  const productsPage = new ProductsPage(page);
 
-await page.getByRole('button', { name: 'Add to cart' }).nth(1).click();
+  await loginPage.goto();
+  await loginPage.login('standard_user', 'secret_sauce');
 
-await expect(page.getByTestId('shopping-cart-badge')).toHaveText('1');
+  await productsPage.addItemToCart(1);
 
-
+  await expect(page.getByTestId('shopping-cart-badge')).toHaveText('1');
 });
-
