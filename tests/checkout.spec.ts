@@ -1,10 +1,14 @@
 import { test, expect } from '@playwright/test';
 import { LoginPage } from '../pages/LoginPage';
 import { ProductsPage } from '../pages/ProductsPage';
+import { CartPage } from '../pages/CartPage';
+import { CheckoutPage } from '../pages/CheckoutPage';
 
 test('user can complete checkout', async ({ page }) => {
   const loginPage = new LoginPage(page);
   const productsPage = new ProductsPage(page);
+  const cartPage = new CartPage(page);
+  const checkoutPage = new CheckoutPage(page);
 
   await loginPage.goto();
   await loginPage.login('standard_user', 'secret_sauce');
@@ -12,12 +16,10 @@ test('user can complete checkout', async ({ page }) => {
   await productsPage.addFirstItemToCart();
   await productsPage.goToCart();
 
-  await page.getByRole('button', { name: 'Checkout' }).click();
-  await page.getByPlaceholder('First Name').fill('Naveed');
-  await page.getByPlaceholder('Last Name').fill('Ahmed');
-  await page.getByPlaceholder('Zip/Postal Code').fill('OL1 1AA');
-  await page.getByRole('button', { name: 'Continue' }).click();
-  await page.getByRole('button', { name: 'Finish' }).click();
+  await cartPage.checkout();
+  await checkoutPage.fillCheckoutInformation('Naveed', 'Ahmed', 'OL1 1AA');
+  await checkoutPage.continueCheckout();
+  await checkoutPage.finishCheckout();
 
   await expect(page.getByText('Thank you for your order!')).toBeVisible();
 });
