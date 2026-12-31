@@ -4,10 +4,13 @@ A public test automation portfolio by Naveed Ahmed — QA Test Engineer (9+ year
 
 ## What's here
 
-- `tests/login.spec.ts` — logs into [SauceDemo](https://www.saucedemo.com/) and checks the Products page loads
-- `tests/Adds_item_to_cart.spec.ts` — logs in, adds an item to the cart, and checks the cart badge shows `1`
-- `playwright.config.ts` — Chromium project, headed mode locally, `testIdAttribute: 'data-test'` for SauceDemo
-- `.github/workflows/playwright.yml` — GitHub Actions CI runs the suite on every push
+- `tests/login.spec.ts` — SauceDemo login test using Page Object Model
+- `tests/adds_item_to_cart.spec.ts` — adds an item to cart and checks the cart badge
+- `tests/checkout.spec.ts` — full checkout journey using Page Objects
+- `tests/api.spec.ts` — Restful-Booker API tests: GET, POST create booking, auth token, DELETE booking
+- `pages/` — Page Objects: `LoginPage`, `ProductsPage`, `CartPage`, `CheckoutPage`
+- `playwright.config.ts` — Chromium project, headed locally, headless in CI, `testIdAttribute: 'data-test'` for SauceDemo
+- `.github/workflows/playwright.yml` — GitHub Actions CI on push and pull request, plus a mock CD deploy job that only runs after tests pass on `main`
 
 ## Run it
 
@@ -20,8 +23,8 @@ npx playwright test
 ## Roadmap
 
 - [x] Week 1: Playwright + TypeScript setup, first UI tests, GitHub Actions CI
-- [ ] Week 2: Page Object Model, fixtures, test data
-- [ ] Week 3: API and integration tests
+- [x] Week 2: Page Object Model
+- [x] Week 3: API tests with auth
 - [ ] Week 4: Reporting, traces, flakiness hardening
 - [ ] Week 5: k6 or Docker
 - [ ] Week 6: Polish and interview stories
